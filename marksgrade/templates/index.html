@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <h1>{{ total_students }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Total Subjects</h3>
+        <h1>{{ total_subjects }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Marks Entries</h3>
+        <h1>{{ total_entries }}</h1>
+    </div>
+
+</div>
+
+<h2>Student Details</h2>
+
+<table>
+    <tr>
+        <th>Roll Number</th>
+        <th>Student Name</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.roll_no }}</td>
+        <td>{{ student.name }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

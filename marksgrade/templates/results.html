@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Student Results</h2>
+
+<form method="GET" class="search-form">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by roll number or name"
+        value="{{ search }}"
+    >
+    <button type="submit">Search</button>
+</form>
+
+{% for student in results %}
+
+<div class="result-card">
+
+    <h3>{{ student.name }}</h3>
+    <p><b>Roll Number:</b> {{ student.roll_no }}</p>
+
+    <p>
+        <b>Marks Entered:</b>
+        {{ student.entered_count }}/5
+    </p>
+
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Grade</th>
+        </tr>
+
+        {% for subject in student.subjects %}
+        <tr>
+            <td>{{ subject.subject }}</td>
+
+            <td>
+                {% if subject.marks is not none %}
+                    {{ subject.marks }}
+                {% else %}
+                    Pending
+                {% endif %}
+            </td>
+
+            <td>{{ subject.grade }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="summary">
+        <p><b>Total:</b> {{ student.total }}/500</p>
+
+        <p>
+            <b>Percentage:</b>
+            {% if student.percentage is not none %}
+                {{ student.percentage }}%
+            {% else %}
+                Pending
+            {% endif %}
+        </p>
+
+        <p><b>Overall Grade:</b> {{ student.grade }}</p>
+
+        <p><b>Result:</b> {{ student.status }}</p>
+    </div>
+
+</div>
+
+{% else %}
+
+<p>No students found.</p>
+
+{% endfor %}
+
+{% endblock %}

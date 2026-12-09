@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Enter Student Marks</h2>
+
+<div class="form-container">
+
+<form method="POST">
+
+    <label>Student Roll Number</label>
+
+    <select name="roll_no" required>
+        <option value="">Select Student</option>
+
+        {% for student in students %}
+        <option value="{{ student.roll_no }}">
+            {{ student.roll_no }} - {{ student.name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Subject</label>
+
+    <select name="subject_code" required>
+        <option value="">Select Subject</option>
+
+        {% for subject in subjects %}
+        <option value="{{ subject.subject_code }}">
+            {{ subject.subject_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Marks (0 - 100)</label>
+
+    <input
+        type="number"
+        name="marks"
+        min="0"
+        max="100"
+        placeholder="Enter marks"
+        required
+    >
+
+    <button type="submit">Save Marks</button>
+
+</form>
+
+</div>
+
+<h3>Grade Rules</h3>
+
+<table>
+    <tr>
+        <th>Marks</th>
+        <th>Grade</th>
+    </tr>
+
+    <tr><td>90 - 100</td><td>O</td></tr>
+    <tr><td>81 - 89</td><td>A+</td></tr>
+    <tr><td>71 - 80</td><td>A</td></tr>
+    <tr><td>61 - 70</td><td>B</td></tr>
+    <tr><td>51 - 60</td><td>C</td></tr>
+    <tr><td>41 - 50</td><td>D</td></tr>
+    <tr><td>31 - 40</td><td>E</td></tr>
+    <tr><td>0 - 30</td><td>Fail</td></tr>
+</table>
+
+{% endblock %}
